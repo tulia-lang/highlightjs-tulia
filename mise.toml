@@ -1,0 +1,49 @@
+# The programs that the checks need, each in one version, and the checks themselves.
+# `mise install` fetches the first, and `mise run ci` runs all of the second.
+
+[tools]
+node = "26"
+pnpm = "12.31.0"
+actionlint = "1.7.12"
+shellcheck = "0.12.0"
+"npm:markdownlint-cli2" = "0.25.0"
+
+[tasks."check:files"]
+description = "Look for mistakes in scripts, workflows and Markdown"
+run = [
+  "shellcheck scripts/*.sh",
+  "actionlint",
+  "markdownlint-cli2 '*.md'",
+]
+
+[tasks."check:markup"]
+description = "Run highlight.js markup fixture tests"
+run = [
+  "pnpm install --frozen-lockfile",
+  "pnpm run test:markup",
+]
+
+[tasks."check:docs"]
+description = "Highlight every Tulia code block in the Tulia documentation and verify text preservation"
+run = """
+set -euo pipefail
+pnpm install --frozen-lockfile
+TULIA_REPO="$(scripts/get-tulia.sh)" pnpm run test:docs
+"""
+
+[tasks."check:sync"]
+description = "Verify that the grammar covers all keywords defined in Tulia docs/TuliaLexer.g4"
+run = """
+set -euo pipefail
+pnpm install --frozen-lockfile
+TULIA_REPO="$(scripts/get-tulia.sh)" pnpm run test:sync
+"""
+
+[tasks.ci]
+description = "Run everything that GitHub runs"
+# Once the grammar implements Tulia keywords, add { task = "check:sync" } here.
+run = [
+  { task = "check:files" },
+  { task = "check:markup" },
+  { task = "check:docs" },
+]

@@ -1,0 +1,38 @@
+{
+  "name": "highlightjs-tulia",
+  "version": "0.0.1",
+  "description": "Tulia language grammar for highlight.js",
+  "type": "module",
+  "main": "./src/languages/tulia.js",
+  "exports": {
+    ".": "./src/languages/tulia.js"
+  },
+  "files": [
+    "src/languages/tulia.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "highlight.js",
+    "highlightjs",
+    "tulia",
+    "syntax-highlighting"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tulia-lang/highlightjs-tulia.git"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "highlight.js": "^11.0.0"
+  },
+  "devDependencies": {
+    "highlight.js": "11.13.0"
+  },
+  "scripts": {
+    "test": "node test/markup.mjs",
+    "test:markup": "node test/markup.mjs",
+    "test:docs": "node test/docs.mjs",
+    "test:sync": "node test/sync-check.mjs"
+  }
+}
